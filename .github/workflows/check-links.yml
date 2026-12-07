@@ -4,8 +4,8 @@ on:
   # push:
   repository_dispatch:
   workflow_dispatch:
-  # schedule:
-  #   - cron: "28 0 * * 0"
+  schedule:
+    - cron: "34 12 * * 0"
 
 jobs:
   check-links:
@@ -15,4 +15,4 @@ jobs:
       - name: Link Checker
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --insecure --verbose --no-progress 'src/**/*.md' 'src/**/*.html' 'src-1lab/**/*.md' 'src-1lab/**/*.html' 'index.html'
+          args: --insecure --verbose --no-progress --root-dir / 'src/**/*.md' 'src/**/*.html' 'src-1lab/**/*.md' 'src-1lab/**/*.html' index.html bibliography.bibtex
