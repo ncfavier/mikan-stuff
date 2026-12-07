@@ -36,7 +36,8 @@
           haskell = prev.haskell // {
             packageOverrides = final.lib.composeExtensions prev.haskell.packageOverrides
               (hfinal: hprev: {
-                # Mikan = inputs.mikan.packages.${system}.default;
+                # Mikan = inputs.mikan.packages.${system}.default; # wrong GHC
+                Mikan = final.haskell.lib.doJailbreak hprev.Mikan;
                 Agda = hfinal.Mikan;
               });
           };

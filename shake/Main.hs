@@ -36,11 +36,11 @@ import Text.Pandoc.Citeproc
 import Text.Pandoc.Highlighting
 
 newtype CompileDirectory = CompileDirectory (FilePath, FilePath)
-  deriving (Show, Typeable, Eq, Hashable, Binary, NFData)
+  deriving (Show, Eq, Hashable, Binary, NFData)
 type instance RuleResult CompileDirectory = ()
 
 newtype WriteDiagram = WriteDiagram T.Text
-  deriving (Show, Typeable, Eq, Hashable, Binary, NFData)
+  deriving (Show, Eq, Hashable, Binary, NFData)
 type instance RuleResult WriteDiagram = FilePath
 
 sourceDir, source1labDir, buildDir, htmlDir, siteDir, diagramsDir, everything, everything1lab, bibliography :: FilePath
@@ -222,7 +222,7 @@ main = shakeArgsWith shakeOpts optDescrs \ flags targets -> pure $ Just do
       traced ("pandoc write: " <> sourceFile) $ runIOorExplode do
         writeHtml5String def {
           writerTemplate = Just moduleTemplate,
-          writerHighlightStyle = Just monochrome
+          writerHighlightMethod = Skylighting monochrome
         } pandoc
 
   -- Invoke Agda on a source directory and render all the modules in it.
