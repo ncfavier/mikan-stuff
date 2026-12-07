@@ -97,7 +97,7 @@
     '';
 
     hpkgs = pkgs.haskellPackages;
-    shakefile = hpkgs.callCabal2nix "agda-stuff-shake" ./shake {};
+    shakefile = hpkgs.callCabal2nix "stuff-shake" ./shake {};
   in {
     devShells.${system} = {
       default = self.packages.${system}.default.overrideAttrs (old: {
@@ -116,13 +116,13 @@
 
     packages.${system} = {
       default = pkgs.stdenv.mkDerivation {
-        name = "agda-stuff";
+        name = "mikan-stuff";
         src = self;
         nativeBuildInputs = deps ++ [ shakefile ];
         inherit AGDA_LIBRARIES_FILE PANDOC_KATEX_CONFIG_FILE;
         LC_ALL = "C.UTF-8";
         buildPhase = ''
-          agda-stuff-shake
+          stuff-shake
           mv _build/site "$out"
         '';
       };

@@ -1,4 +1,4 @@
-name: agda-stuff
+name: mikan-stuff
 include: .
 depend:
   1lab
