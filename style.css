@@ -65,6 +65,15 @@ h1:hover > .anchor, h2:hover > .anchor, h3:hover > .anchor, h4:hover > .anchor, 
   opacity: 1;
 }
 
+.csl-entry:target {
+  background-color: var(--accent-background);
+  box-shadow: -2em 0 0 var(--accent-background);
+}
+
+#footnotes li:target {
+  background-color: var(--accent-background);
+}
+
 /* Aspects. */
 .Agda .Comment       { color: var(--comment) }
 .Agda .Background    { }
