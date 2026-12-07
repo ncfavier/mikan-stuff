@@ -209,6 +209,7 @@ main = shakeArgsWith shakeOpts optDescrs \ flags targets -> pure $ Just do
           . Map.insert "path" (MetaString $ T.pack $ sourceDir </> sourceFile)
           . Map.insert "bibliography" (MetaString $ T.pack bibliography)
           . Map.insert "link-citations" (MetaBool True)
+          . Map.insert "csl" (MetaString "default.csl")
           . unMeta
       need [bibliography]
       markdown <- getMarkdown skipAgda sourceDir sourceFile
