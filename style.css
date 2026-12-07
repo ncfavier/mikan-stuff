@@ -15,7 +15,11 @@
 
 body {
   max-width: 60em;
+}
+
+p {
   text-align: justify;
+  hyphens: auto;
 }
 
 blockquote {
@@ -28,9 +32,6 @@ blockquote {
 }
 
 pre {
-  /* Otherwise Firefox takes ages trying to justify <pre> blocks... */
-  text-align: initial;
-
   overflow-x: auto;
 }
 
