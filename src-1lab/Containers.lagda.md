@@ -120,7 +120,8 @@ module _ {ℓ} (I : Type ℓ) where
 ```
 
 If we do already have identity types, we can translate between fibred
-and indexed containers.^[Assuming univalence, this translation is an equivalence.]
+and indexed containers in a way that preserves the associated dependent
+polynomial endofunctor.^[Assuming univalence, this translation is an equivalence.]
 One direction sends the map $r : S → I$ to its family of fibres and
 similarly for positions. This is sometimes referred to as "fording"
 [@mcbride2000, § 3.5], because of what it does to constructors: you can
