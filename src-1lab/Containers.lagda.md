@@ -42,7 +42,7 @@ a map $S \to I$) and families *indexed* over $I$ (given by a map $I \to
 \mathcal{U}$).
 
 An **$I$-fibred container** has shapes and positions fibred over a type
-of indices $I$, and defines a *dependent polynomial functor* on the slice
+of indices $I$, and defines a *dependent polynomial endofunctor* on the slice
 category over $I$ whose initial algebra we call a *fibred $W$-type*.^[Note
 that the $W$-type itself is indexed over $I$, but this refers to the container
 it came from.]
@@ -185,9 +185,9 @@ indices are large, and the target sort is small:
 
 For *non-recursive* inductive families, an $I$-fibred container is just
 a map $r : S → I$, and the corresponding indexed $W$-type has a uniform
-parameter <small>(in other words, the dependent polynomial functor
+parameter <small>(in other words, the dependent polynomial endofunctor
 associated to a non-recursive indexed container is constant, hence
-actually a polynomial functor in the slice over $I$)</small>, so fording
+actually a polynomial endofunctor in the slice over $I$)</small>, so fording
 is all that's needed to eliminate indices in that case.
 
 In general, the reduction from indexed (or fibred) $W$-types to $W$-types
