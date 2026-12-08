@@ -197,7 +197,7 @@ see there for details.
 
 ```agda
   module W→WF (fc : FC I) where
-    open FC fc renaming (W to WF)
+    open FC fc hiding (W)
 
     c : C
     c .C.S = S
@@ -222,10 +222,10 @@ see there for details.
     r'-d : ∀ i w → r' (d i w) ≡ w
     r'-d i (C.sup s f) = ap (C.sup s) (ext λ _ → r'-d _ _)
 
-    W : I → Type ℓ
-    W i = Σ[ w ∈ C.W c ]
-          Σ[ p ∈ u w ≡ d i w ]
-          ap r' p ≡ r'-u w ∙ sym (r'-d i w)
+    WF : I → Type ℓ
+    WF i = Σ[ w ∈ C.W c ]
+           Σ[ p ∈ u w ≡ d i w ]
+           ap r' p ≡ r'-u w ∙ sym (r'-d i w)
 ```
 
 -------------------
