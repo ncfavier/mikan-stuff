@@ -177,9 +177,9 @@ This justifies Mikan accepting a variant of `WNU` above where $P$ is fibred,
 indices are large, and the target sort is small:
 
 ```agda
-  module _ (S : I → Type) (P : ∀ i → S i → Type) (r : ∀ i s → P i s → I) where
+  module _ (S : I → Type) (P : ∀ i → S i → Type) (q : ∀ i s → P i s → I) where
     data WNU' (i : I) : Type {- this is small! -} where
-      sup : (s : S i) (f : (p : P i s) → WNU' (r i s p)) → WNU' i
+      sup : (s : S i) (f : (p : P i s) → WNU' (q i s p)) → WNU' i
 ```
 </details>
 
