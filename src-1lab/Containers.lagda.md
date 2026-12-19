@@ -213,19 +213,19 @@ see there for details.
     d : I → C.W c → C.W c'
     d i (C.sup s f) = C.sup (i , s) λ p → d (q s p) (f p)
 
-    r' : C.W c' → C.W c
-    r' (C.sup (_ , s) f) = C.sup s λ p → r' (f p)
+    rfl : C.W c' → C.W c
+    rfl (C.sup (_ , s) f) = C.sup s λ p → rfl (f p)
 
-    r'-u : ∀ w → r' (u w) ≡ w
-    r'-u (C.sup s f) = ap (C.sup s) (ext λ _ → r'-u _)
+    rfl-u : ∀ w → rfl (u w) ≡ w
+    rfl-u (C.sup s f) = ap (C.sup s) (ext λ _ → rfl-u _)
 
-    r'-d : ∀ i w → r' (d i w) ≡ w
-    r'-d i (C.sup s f) = ap (C.sup s) (ext λ _ → r'-d _ _)
+    rfl-d : ∀ i w → rfl (d i w) ≡ w
+    rfl-d i (C.sup s f) = ap (C.sup s) (ext λ _ → rfl-d _ _)
 
     WF : I → Type ℓ
     WF i = Σ[ w ∈ C.W c ]
            Σ[ p ∈ u w ≡ d i w ]
-           ap r' p ≡ r'-u w ∙ sym (r'-d i w)
+           ap rfl p ≡ rfl-u w ∙ sym (rfl-d i w)
 ```
 
 -------------------
